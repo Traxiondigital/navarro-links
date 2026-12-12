@@ -89,6 +89,9 @@
   .book input:focus,.book select:focus{outline:none;border-color:var(--red)}
   .book .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .book button{width:100%;cursor:pointer}
+  .hero{display:block;margin:0 -6px 18px;border-radius:20px;overflow:hidden;border:1px solid rgba(255,0,0,.55);box-shadow:0 0 40px rgba(255,0,0,.35),0 18px 40px rgba(0,0,0,.6)}
+  .hero img{display:block;width:100%;height:auto}
+  .bg .stage{position:absolute;left:0;right:0;bottom:0;height:22vh;background:url(stage.jpg) center bottom/cover no-repeat;opacity:.55;-webkit-mask-image:linear-gradient(to top,#000 35%,transparent);mask-image:linear-gradient(to top,#000 35%,transparent)}
   .player{border-radius:14px;overflow:hidden;margin-bottom:10px;border:1px solid var(--line);background:var(--card)}
   .player iframe{display:block;width:100%;border:0}
   .sticky{position:fixed;left:50%;bottom:14px;transform:translate(-50%,140%);width:calc(100% - 28px);max-width:430px;z-index:10;transition:transform .3s;margin:0}
@@ -97,11 +100,10 @@
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><div class="photo"></div><div class="beams"></div><div class="beams b2"></div><div class="shade"></div><div class="mark"></div><div class="grain"></div></div>
+<div class="bg" aria-hidden="true"><div class="photo"></div><div class="beams"></div><div class="beams b2"></div><div class="stage"></div><div class="shade"></div><div class="mark"></div><div class="grain"></div></div>
 <main>
   <header>
-    <div class="avatar"><img src="cari-face.png" alt="Navarro"></div>
-    <img class="logo" src="logo.png" alt="NAVARRO">
+    <a target="_blank" rel="noopener" class="hero" href="https://wa.me/56971954975?text=Hola%20Navarro%2C%20quiero%20reservar%20una%20fecha%20para%20un%20evento%20%F0%9F%8E%A7"><img src="hero.jpg" width="900" height="900" alt="NAVARRO — Fechas disponibles. Reserva tu fecha"></a>
     <div class="handle">@navarromusic_ · DJ / Productor</div>
     <div class="genres"><span>Guaracha</span><span>Tribal</span><span>Afrohouse</span><span>Circuit</span></div>
     <div class="loc">Chile · Worldwide</div>
@@ -123,9 +125,7 @@
   </header>
 
   <h2>Fechas disponibles</h2>
-  <a target="_blank" rel="noopener" class="feat flyer" href="https://wa.me/56971954975?text=Hola%20Navarro%2C%20quiero%20reservar%20una%20fecha%20para%20un%20evento%20%F0%9F%8E%A7">
-    <img src="flyer.jpg" width="720" height="1279" alt="NAVARRO — Fechas disponibles">
-  </a>
+  
   <form class="book" id="book">
     <p>Cuéntame de tu evento y te respondo por WhatsApp con disponibilidad.</p>
     <div class="g2">
@@ -149,7 +149,7 @@
   </a>
 
   <h2 id="musica">Música</h2>
-  <div class="player"><iframe title="ANTARA — NAVARRO en Spotify" src="https://open.spotify.com/embed/album/3j2oIcmlBYIkTDiksc4A7r?utm_source=generator&amp;theme=0" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
+  <div class="player"><iframe title="ANTARA — NAVARRO en Spotify" src="https://open.spotify.com/embed/album/3j2oIcmlBYIkTDiksc4A7r?utm_source=generator&amp;theme=0" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></div>
   <a target="_blank" rel="noopener" class="btn" href="https://open.spotify.com/artist/5WSrgl69uz1re6nHA0H4AJ">
     <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21zm4.8 15.1a.7.7 0 0 1-.9.2c-2.5-1.5-5.6-1.8-9.3-1a.7.7 0 1 1-.3-1.3c4-.9 7.5-.5 10.3 1.2.3.2.4.6.2.9z"/></svg></span>
     <span>Sígueme en Spotify<small>Nuevo: ANTARA · y todo mi catálogo</small></span><span class="ar">→</span>
