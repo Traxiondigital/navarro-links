@@ -142,10 +142,10 @@
   </a>
 
   <h2>Último set</h2>
-  <a target="_blank" rel="noopener" class="feat set" href="https://youtu.be/f66gaeovZ6U">
-    <img src="set.jpg" width="720" height="390" loading="lazy" alt="Welcome to my City">
+  <a target="_blank" rel="noopener" class="feat set" id="yt-card" href="https://youtu.be/f66gaeovZ6U">
+    <img id="yt-img" src="set.jpg" width="720" height="390" loading="lazy" alt="Welcome to my City">
     <div class="play"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></div>
-    <div class="ov"><span class="k">DJ Set · YouTube</span><span class="t">Welcome to my City</span></div>
+    <div class="ov"><span class="k">DJ Set · YouTube</span><span class="t" id="yt-title">Welcome to my City</span></div>
   </a>
 
   <h2 id="musica">Música</h2>
@@ -190,5 +190,17 @@
   });
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>
+// Muestra solo el último video del canal de YouTube en la tarjeta del set.
+fetch('/api/latest').then(r => r.ok ? r.json() : null).then(v => {
+  if (!v || !v.id) return;
+  document.getElementById('yt-card').href = v.url;
+  document.getElementById('yt-title').textContent = v.title;
+  const img = document.getElementById('yt-img');
+  img.alt = v.title;
+  img.onerror = () => { img.onerror = null; img.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'; };
+  img.src = 'https://i.ytimg.com/vi/' + v.id + '/maxresdefault.jpg';
+}).catch(() => {});
+</script>
 </body>
 </html>
